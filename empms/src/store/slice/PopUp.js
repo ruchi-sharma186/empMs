@@ -1,0 +1,35 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = {
+  employeePopup : false,
+  deletePopup : false
+}
+
+export const popupSlice = createSlice({
+    name : 'popup',
+    initialState ,
+    reducers : {
+    openEmployeePopup : (state, action) =>{
+   state.employeePopup = action.payload ?? true
+    },
+    closeEmployeePopup : (state, action) =>{
+        state.employeePopup = false
+    },
+    openDeletePopup : (state, action) =>{
+   state.deletePopup = action.payload ?? true
+    },
+    closeDeletePopup : (state, action) =>{
+        state.deletePopup = false
+    },
+     openEditPopup : (state, action) =>{
+   state.editPopup = action.payload ?? true
+    },
+    closeEditPopup : (state, action) =>{
+        state.editPopup = false
+    }
+    }
+})
+
+export const {openEmployeePopup, closeEmployeePopup, openDeletePopup, closeDeletePopup, openEditPopup, closeEditPopup} = popupSlice.actions
+
+export default popupSlice.reducer
